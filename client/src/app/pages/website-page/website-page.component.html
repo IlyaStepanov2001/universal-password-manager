@@ -1,0 +1,15 @@
+<div class="website-list-container">
+  <div class="title">Пароли
+    <button class="add-btn" (click)="modalService.isCreate = true">Добавить</button>
+  </div>
+  <p class="description">Централизованное управление паролями: добавление, изменение и безопасное хранение. Быстрая авторизация на всех ваших ресурсах.</p>
+  <div class="website-list">
+    <div *ngFor="let site of passwordService.websites | filterWebsites:passwordService.termForSearch" class="website-card" (click)="navigateToPasswords(site.url)">
+      <div class="website-name">{{ site.url }}</div>
+    </div>
+  </div>
+</div>
+
+<app-modal *ngIf="modalService.isCreate" title="Добавление пароля">
+  <app-create-password></app-create-password>
+</app-modal>

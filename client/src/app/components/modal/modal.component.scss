@@ -1,0 +1,27 @@
+.background {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+}
+
+.window {
+  width: 500px;
+  position: absolute;
+  top: 4rem;
+  padding: 18px;
+  background-color: white;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 20px;
+}
+

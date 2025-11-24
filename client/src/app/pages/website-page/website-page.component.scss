@@ -1,0 +1,66 @@
+.website-list-container {
+  width: 600px;
+  margin: auto;
+}
+
+.website-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.website-card {
+  background-color: white;
+  position: relative;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  cursor: pointer;
+
+  &:after {
+    content: "➤";
+    position: absolute;
+    right: 15px;
+    top: 40%;
+    transform: translateY(-2px);
+    font-size: 12px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+}
+
+.website-name {
+  font-size: 18px;
+  color: #333;
+}
+
+.title {
+  display: flex;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.description {
+  opacity: 0.5;
+}
+
+.add-btn {
+  border-radius: 1rem;
+  cursor: pointer;
+  background-color: white;
+  color: #095c32;
+  border: 1px solid #0fa84f;
+  //color: #0f84fa;
+  //border: 1px solid #0f84fa;
+  padding: 0.5rem 1rem;
+  margin-left: auto;
+  &:hover {
+    filter: brightness(90%);
+  }
+}

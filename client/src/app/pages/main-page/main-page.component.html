@@ -1,0 +1,12 @@
+<div class="app-container">
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Поиск паролей..."
+    [(ngModel)]="passwordService.termForSearch"
+  >
+  <app-navigation></app-navigation>
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

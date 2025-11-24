@@ -1,0 +1,125 @@
+$primary-color: #4CAF50;
+$secondary-color: #f1f1f1;
+$accent-color: #333;
+$form-background: #fff;
+$button-background: $primary-color;
+$button-text-color: #fff;
+$border-radius: 5px;
+$input-padding: 12px;
+
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+input.ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+small {
+  color: red;
+  font-size: 12px;
+}
+
+body {
+  background-color: #f4f4f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 98vh;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: $form-background;
+  padding: 20px;
+  margin-bottom: 175px;
+  //margin-left: 150px;
+  //margin-top: 65px;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-toggle {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px;
+  width: 48%;
+  text-align: center;
+  border-radius: $border-radius;
+  transition: background-color 0.3s ease;
+}
+
+button.active {
+  background-color: $primary-color;
+  color: $button-text-color;
+}
+
+button:hover {
+  background-color: $accent-color;
+  color: #fff;
+}
+
+form.active {
+  display: block;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-align: center;
+  color: $accent-color;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: $accent-color;
+}
+
+input[type="username"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: $input-padding;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: $border-radius;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+input[type="username"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: $primary-color;
+  outline: none;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: $primary-color;
+  color: $button-text-color;
+  border: none;
+  border-radius: $border-radius;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: darken($primary-color, 10%);
+}

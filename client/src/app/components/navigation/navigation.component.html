@@ -1,0 +1,31 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h3>
+      <img [src]="'assets/icons/ump-logo.png'" class="logo">
+      Универсальный менеджер паролей</h3>
+  </div>
+
+  <ul class="nav flex-column">
+    <li class="nav-item" *ngFor="let item of menuItems">
+      <a class="nav-link"
+         *ngIf="item.link"
+         [routerLink]="item.link"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact: false}"
+      >
+        <img [src]="item.icon" class="icon">
+        {{ item.title }}
+      </a>
+      <a
+        class="nav-link"
+        *ngIf="item.action"
+        (click)="handleAction(item)"
+        style="cursor: pointer"
+      >
+        <img [src]="item.icon" class="icon">
+        {{ item.title }}
+      </a>
+
+    </li>
+  </ul>
+</nav>

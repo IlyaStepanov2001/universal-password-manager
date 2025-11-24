@@ -1,0 +1,63 @@
+<body>
+  <div class="form-container">
+    <div class="form-toggle">
+      <button (click)="isLogin = true" [class.active]="isLogin">Вход</button>
+      <button (click)="isLogin = false" [class.active]="!isLogin">Регистрация</button>
+    </div>
+
+    <form *ngIf="isLogin" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <label for="login-username">Имя пользователя:</label>
+      <input id="login-username" type="username" formControlName="username" placeholder="Введите имя пользователя" required />
+      <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+        <small *ngIf="loginForm.get('username')?.hasError('required')">Имя пользователя обязательно</small>
+        <small *ngIf="loginForm.get('username')?.hasError('minlength')">Имя пользователя должно содержать не менее 6 символов</small>
+      </div>
+
+      <label for="login-password">Пароль:</label>
+      <input id="login-password" type="password" formControlName="password" placeholder="Введите ваш пароль" required />
+      <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        <small *ngIf="loginForm.get('password')?.hasError('required')">Пароль обязателен</small>
+        <small *ngIf="loginForm.get('password')?.hasError('minlength')">Пароль должен содержать не менее 8 символов</small>
+      </div>
+
+      <div *ngIf="loginError" class="error-message">
+        <p>{{ loginError }}</p>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid">Войти</button>
+    </form>
+
+    <form *ngIf="!isLogin" [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <label for="register-username">Имя пользователя:</label>
+      <input id="register-username" type="username" formControlName="username" placeholder="Введите имя пользователя" required />
+      <div *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+        <small *ngIf="registerForm.get('username')?.hasError('required')">Имя пользователя обязательно</small>
+        <small *ngIf="registerForm.get('username')?.hasError('minlength')">Имя пользователя должно содержать не менее 6 символов</small>
+      </div>
+
+
+      <label for="register-email">Email:</label>
+      <input id="register-email" type="email" formControlName="email" placeholder="Введите ваш email" required />
+      <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+        <small *ngIf="registerForm.get('email')?.hasError('required')">Эл.почта обязательна</small>
+        <small *ngIf="registerForm.get('email')?.hasError('email')">Эл.почта некорректна</small>
+      </div>
+
+      <label for="register-password">Пароль:</label>
+      <input id="register-password" type="password" formControlName="password" placeholder="Введите ваш пароль" required />
+      <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+        <small *ngIf="registerForm.get('password')?.hasError('required')">Пароль обязателен</small>
+        <small *ngIf="registerForm.get('password')?.hasError('minlength')">Пароль должен содержать не менее 8 символов</small>
+      </div>
+
+      <label for="register-confirm-password">Подтвердите пароль:</label>
+      <input id="register-confirm-password" type="password" formControlName="confirmPassword" placeholder="Подтвердите пароль" required />
+      <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+        <small *ngIf="registerForm.get('confirmPassword')?.hasError('required')">Подтверждение пароля обязательно</small>
+        <small *ngIf="registerForm.get('confirmPassword')?.hasError('minlength')">Подтверждение пароля должно содержать не менее 8 символов</small>
+        <br><small *ngIf="registerForm.hasError('mismatch')">Пароли не совпадают</small>
+      </div>
+      <button type="submit" [disabled]="registerForm.invalid">Зарегистрироваться</button>
+    </form>
+  </div>
+</body>

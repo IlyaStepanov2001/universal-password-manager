@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: universal-password-manager
+  datasource:
+    url: jdbc:postgresql://localhost:5432/universal_password_manager
+    username: postgres
+    password: 98534323
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
